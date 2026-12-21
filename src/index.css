@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #F5F4F0;
+  --color-canvas-alt: #ECEAE4;
+  --color-surface: #FFFFFF;
+  --color-ink: #111111;
+  --color-ink-soft: #42454B;
+  --color-ink-muted: #6B6D72;
+  --color-line: #DAD7CE;
+  --color-accent: #1D4ED8;
+
+  --font-sans: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  font-family: var(--font-sans);
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  scroll-padding-top: 5rem;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: clip;
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Smooth infinite marquee matching editorial reference */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+}
+
+/* Subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-canvas);
+}
+::-webkit-scrollbar-thumb {
+  background: #C7C4BA;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #8F8C82;
+}
